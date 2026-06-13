@@ -1,0 +1,37 @@
+<!--
+  Exemples de configuration pour OSIRIS-LINUX.
+
+  Ces blocs doivent être fusionnés avec le fichier existant :
+  /var/ossec/etc/ossec.conf
+
+  Ne pas remplacer aveuglément la configuration complète de l'agent.
+-->username
+
+<ossec_config>
+
+  <!-- Exemple minimal de surveillance FIM -->
+  <syscheck>
+    <directories realtime="yes">/home/username/osiris_fim</directories>
+  </syscheck>
+
+  <!-- Collecte du journal d'erreurs Apache -->
+  <localfile>
+    <log_format>apache</log_format>
+    <location>/var/log/apache2/error.log</location>
+  </localfile>
+
+  <!-- Collecte du journal d'accès Apache -->
+  <localfile>
+    <log_format>apache</log_format>
+    <location>/var/log/apache2/access.log</location>
+  </localfile>
+
+</ossec_config>
+
+<!--
+  Après modification :
+
+  sudo xmllint --noout /var/ossec/etc/ossec.conf
+  sudo systemctl restart wazuh-agent
+  sudo systemctl status wazuh-agent --no-pager
+-->

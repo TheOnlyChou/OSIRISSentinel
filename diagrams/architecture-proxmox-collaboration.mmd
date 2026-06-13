@@ -1,0 +1,25 @@
+```mermaid
+flowchart TB
+    TEAM["Membres du projet<br/>Postes personnels"]
+
+    ACCESS["Accès distant sécurisé<br/>Réseau privé"]
+
+    subgraph PROXMOX["Serveur Proxmox VE"]
+        WEB["Interface d'administration<br/>HTTPS"]
+
+        subgraph VMS["Machines virtuelles partagées"]
+            WAZUH["VM Wazuh<br/>Serveur SIEM<br/>À configurer"]
+            LINUX["VM Linux<br/>Endpoint Linux<br/>À configurer"]
+            WINDOWS["VM Windows<br/>Endpoint Windows<br/>À configurer"]
+            KALI["VM Kali<br/>Machine de test<br/>À configurer"]
+        end
+    end
+
+    TEAM --> ACCESS
+    ACCESS --> WEB
+
+    WEB -.-> WAZUH
+    WEB -.-> LINUX
+    WEB -.-> WINDOWS
+    WEB -.-> KALI
+```

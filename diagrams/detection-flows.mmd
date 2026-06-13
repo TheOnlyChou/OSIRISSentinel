@@ -1,0 +1,28 @@
+```mermaid
+flowchart LR
+    KALI["OSIRIS-KALI"]
+
+    SSH["Tentatives SSH invalides"]
+    HTTP["Requêtes HTTP Apache"]
+
+    LINUX["OSIRIS-LINUX"]
+
+    FIM["Création, modification<br/>et suppression de fichiers"]
+
+    AGENT["Agent Wazuh"]
+
+    SERVER["OSIRIS-WAZUH"]
+
+    DASHBOARD["Threat Hunting<br/>Dashboard et Events"]
+
+    KALI --> SSH
+    KALI --> HTTP
+
+    SSH --> LINUX
+    HTTP --> LINUX
+    FIM --> LINUX
+
+    LINUX --> AGENT
+    AGENT --> SERVER
+    SERVER --> DASHBOARD
+```
