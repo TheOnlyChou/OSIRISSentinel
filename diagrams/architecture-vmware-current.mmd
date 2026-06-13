@@ -1,0 +1,15 @@
+```mermaid
+flowchart LR
+    KALI["OSIRIS-KALI<br/>Machine de test"]
+
+    LINUX["OSIRIS-LINUX<br/>Ubuntu Desktop 26.04<br/>192.168.200.129<br/><br/>Agent Wazuh<br/>OpenSSH<br/>Apache"]
+
+    WAZUH["OSIRIS-WAZUH<br/>Ubuntu Server 24.04<br/>192.168.200.133<br/><br/>Wazuh Manager<br/>Wazuh Indexer<br/>Wazuh Dashboard"]
+
+    ADMIN["Firefox<br/>Consultation du dashboard"]
+
+    KALI -->|"Tests HTTP et SSH"| LINUX
+    LINUX -->|"Événements de sécurité<br/>Agent Wazuh"| WAZUH
+    LINUX -.->|"HTTPS"| ADMIN
+    ADMIN -.-> WAZUH
+```

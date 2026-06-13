@@ -1,0 +1,27 @@
+# Systèmes
+.DS_Store
+Thumbs.db
+*~
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Fichiers temporaires et journaux locaux
+*.tmp
+*.log
+
+# Secrets et variables locales
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Archives générées localement
+*.zip
+*.tar
+*.tar.gz
